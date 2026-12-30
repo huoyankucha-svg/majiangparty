@@ -1,0 +1,421 @@
+/* ══════════════════════════════════════════════════════════════
+   麻酱Party · 糖果卡通主题包（替代传统深绿）
+   晴空蓝 × 樱花粉 × 奶油黄 × 薰衣草紫 + 云朵/星星/爪印 + 百兽贴纸
+   加载顺序：styles.css → cartoon.css → candy-theme.css
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --cd-sky: #6ec4ff;
+  --cd-sky-deep: #3b9bf0;
+  --cd-sky-soft: #e3f4ff;
+  --cd-pink: #ff7ba6;
+  --cd-pink-deep: #e85587;
+  --cd-pink-soft: #ffe3ee;
+  --cd-butter: #ffd666;
+  --cd-butter-soft: #fff4cf;
+  --cd-lav: #b89aff;
+  --cd-lav-soft: #ede6ff;
+  --cd-peach: #ffae7a;
+  --cd-peach-soft: #ffe8d6;
+  --ck-ink: #3b2b25;
+  --ck-ink-soft: #6d5449;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  background-color: #ffe8f2;
+}
+button, .tile.hand-tile, .zoo-item, .mode-option { touch-action: manipulation; }
+.icon-btn.off .slash { box-shadow: 0 0 0 1.5px #3b2b25; }
+
+/* ───────────── 1. 全局页面底色：糖果渐变 + 卡通涂鸦底纹 ───────────── */
+.landing {
+  background-color: #fff4ea !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22220%22%20height%3D%22220%22%20viewBox%3D%220%200%20220%20220%22%3E%0A%3Cg%20opacity%3D%220.62%22%3E%0A%3Cpath%20d%3D%22M28%2046c-9%200-14-6-12-12%201-5%206-7%2010-6%202-9%2015-11%2020-3%206-1%2011%204%2010%2010-1%207-7%2011-16%2011z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23f2b7ce%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M140%2020l4.5%2010.5%2011.5%201-8.7%207.6%202.6%2011.2-10-6-10%206%202.6-11.2-8.7-7.6%2011.5-1z%22%20fill%3D%22%23ffe084%22%20stroke%3D%22%23e7b444%22%20stroke-width%3D%221.6%22%2F%3E%0A%3Cpath%20d%3D%22M78%20108c-5-8-17-5-17%204%200%207%2010%2013%2017%2018%207-5%2017-11%2017-18%200-9-12-12-17-4z%22%20fill%3D%22%23ffb0c7%22%20opacity%3D%220.75%22%2F%3E%0A%3Cg%20fill%3D%22%23f7a8c2%22%20opacity%3D%220.7%22%3E%0A%3Cellipse%20cx%3D%22176%22%20cy%3D%2296%22%20rx%3D%223.2%22%20ry%3D%224.2%22%2F%3E%3Cellipse%20cx%3D%22186%22%20cy%3D%2296%22%20rx%3D%223.2%22%20ry%3D%224.2%22%2F%3E%3Cellipse%20cx%3D%22191%22%20cy%3D%22104%22%20rx%3D%223.2%22%20ry%3D%224.2%22%2F%3E%3Cellipse%20cx%3D%22171%22%20cy%3D%22104%22%20rx%3D%223.2%22%20ry%3D%224.2%22%2F%3E%0A%3Cpath%20d%3D%22M175%20111c0-6%2012-6%2012%200%200%205-3%206-6%206s-6-1-6-6z%22%2F%3E%0A%3C%2Fg%3E%0A%3Ccircle%20cx%3D%2232%22%20cy%3D%22168%22%20r%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22%239fd5ff%22%20stroke-width%3D%224%22%2F%3E%0A%3Ccircle%20cx%3D%2234%22%20cy%3D%22166%22%20r%3D%223%22%20fill%3D%22%23ffffff%22%2F%3E%0A%3Cpath%20d%3D%22M150%20172v16M142%20180h16%22%20stroke%3D%22%23ffd15c%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E"),
+    radial-gradient(1000px 520px at 88% 2%, rgba(255, 216, 102, 0.48), transparent 62%),
+    radial-gradient(820px 540px at 4% 26%, rgba(255, 143, 171, 0.3), transparent 60%),
+    radial-gradient(820px 560px at 96% 76%, rgba(110, 196, 255, 0.3), transparent 62%),
+    linear-gradient(180deg, #fff6ea 0%, #e9f5ff 50%, #ffe9f2 100%) !important;
+  background-size: 220px 220px, auto, auto, auto, auto !important;
+}
+.landing::before { display: none !important; }
+.landing::after { background: none !important; display: none !important; }
+
+.lobby-screen, .game-screen {
+  color: #3b2b25 !important;
+  background-color: #e9f5ff !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22220%22%20height%3D%22220%22%20viewBox%3D%220%200%20220%20220%22%3E%0A%3Cg%20opacity%3D%220.62%22%3E%0A%3Cpath%20d%3D%22M28%2046c-9%200-14-6-12-12%201-5%206-7%2010-6%202-9%2015-11%2020-3%206-1%2011%204%2010%2010-1%207-7%2011-16%2011z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23f2b7ce%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M140%2020l4.5%2010.5%2011.5%201-8.7%207.6%202.6%2011.2-10-6-10%206%202.6-11.2-8.7-7.6%2011.5-1z%22%20fill%3D%22%23ffe084%22%20stroke%3D%22%23e7b444%22%20stroke-width%3D%221.6%22%2F%3E%0A%3Cpath%20d%3D%22M78%20108c-5-8-17-5-17%204%200%207%2010%2013%2017%2018%207-5%2017-11%2017-18%200-9-12-12-17-4z%22%20fill%3D%22%23ffb0c7%22%20opacity%3D%220.75%22%2F%3E%0A%3Cg%20fill%3D%22%23f7a8c2%22%20opacity%3D%220.7%22%3E%0A%3Cellipse%20cx%3D%22176%22%20cy%3D%2296%22%20rx%3D%223.2%22%20ry%3D%224.2%22%2F%3E%3Cellipse%20cx%3D%22186%22%20cy%3D%2296%22%20rx%3D%223.2%22%20ry%3D%224.2%22%2F%3E%3Cellipse%20cx%3D%22191%22%20cy%3D%22104%22%20rx%3D%223.2%22%20ry%3D%224.2%22%2F%3E%3Cellipse%20cx%3D%22171%22%20cy%3D%22104%22%20rx%3D%223.2%22%20ry%3D%224.2%22%2F%3E%0A%3Cpath%20d%3D%22M175%20111c0-6%2012-6%2012%200%200%205-3%206-6%206s-6-1-6-6z%22%2F%3E%0A%3C%2Fg%3E%0A%3Ccircle%20cx%3D%2232%22%20cy%3D%22168%22%20r%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22%239fd5ff%22%20stroke-width%3D%224%22%2F%3E%0A%3Ccircle%20cx%3D%2234%22%20cy%3D%22166%22%20r%3D%223%22%20fill%3D%22%23ffffff%22%2F%3E%0A%3Cpath%20d%3D%22M150%20172v16M142%20180h16%22%20stroke%3D%22%23ffd15c%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E"),
+    radial-gradient(1100px 560px at 12% 0%, rgba(255, 222, 130, 0.5), transparent 62%),
+    radial-gradient(900px 560px at 100% 14%, rgba(184, 154, 255, 0.28), transparent 60%),
+    radial-gradient(900px 600px at 88% 100%, rgba(255, 143, 171, 0.3), transparent 62%),
+    linear-gradient(165deg, #ffe8f2 0%, #e3f4ff 48%, #fff6df 100%) !important;
+  background-size: 220px 220px, auto, auto, auto, auto !important;
+}
+.lobby-screen::before, .game-screen::before {
+  display: none !important;
+}
+
+.boot-screen { color: #3b2b25 !important; background: linear-gradient(180deg, #ffe8f2, #e3f4ff) !important; }
+.boot-seal {
+  background: linear-gradient(145deg, #ff9ebb, #ff5c93) !important;
+  color: #fff !important; border: 2.5px solid #3b2b25 !important;
+  box-shadow: 0 4px 0 #3b2b25 !important; border-radius: 18px !important;
+}
+
+/* ───────────── 2. 顶栏：奶油白贴纸横栏 ───────────── */
+.dark-topbar, .game-topbar {
+  background: rgba(255, 250, 240, 0.95) !important;
+  border-bottom: 2.5px solid #3b2b25 !important;
+  box-shadow: 0 4px 0 rgba(59, 43, 37, 0.08) !important;
+  backdrop-filter: blur(10px);
+}
+.dark-topbar .brand-name, .dark-topbar .brand-sub { color: #3b2b25 !important; font-family: inherit !important; font-weight: 900; }
+.dark-topbar .brand-sub { font-size: 11px !important; font-weight: 700 !important; color: #8a6b5d !important; }
+.dark-topbar .icon-btn.light, .game-topbar .icon-btn.light {
+  background: #fff3d6 !important; color: #3b2b25 !important;
+  border: 2px solid #3b2b25 !important; box-shadow: 0 2px 0 rgba(59,43,37,.85) !important;
+}
+.gt-pill, .gt-room { background: #fff6df !important; color: #3b2b25 !important; border: 2px solid #3b2b25 !important; }
+.gt-pill.mode { background: #ffd666 !important; color: #3b2b25 !important; }
+.gt-pill b { color: #e85587 !important; }
+
+/* ───────────── 3. 首页百兽与按钮去薄荷绿 ───────────── */
+.zoo-stage {
+  background:
+    radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.96) 0 33%, rgba(255, 236, 175, 0.85) 34% 53%, rgba(255, 214, 225, 0.72) 69%, transparent 71%),
+    linear-gradient(160deg, #bfe6ff 0%, #e3f4ff 45%, #ffe1ec 100%) !important;
+}
+.zoo-sub-tag { background: #bfe3ff !important; }
+.entry-features .ico { color: #3b9bf0 !important; }
+.avatar.avatar-zodiac.a2 { background: radial-gradient(circle at 50% 35%, #fffef7 0%, #dceeff 75%, #bfe3ff 100%) !important; }
+.avatar.avatar-zodiac.a3 { background: radial-gradient(circle at 50% 35%, #fffef7 0%, #eee6ff 75%, #d5c2ff 100%) !important; }
+.pill.jade { background: #dceeff !important; color: #2364a8 !important; border: 1.5px solid rgba(59,43,37,.2); }
+.tag, .pattern-chip { background: #e3f1ff !important; color: #2c63a5 !important; border-color: rgba(59,43,37,.2) !important; }
+.pattern-chip b { color: #e85587 !important; }
+.rank-delta.plus { color: #e85587 !important; }
+
+/* 十二生肖牌背底色里两块偏绿的底色换成天空蓝与薰衣草紫（牌背造型不变） */
+.zb-4 { --zb-bg: #dff1ff; }
+.zb-5 { --zb-bg: #ece4ff; }
+
+/* ───────────── 4. 大厅：浅色糖果底 + 深棕字 + 小吉祥物 ───────────── */
+.lobby-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; }
+.lobby-title-row h1 { color: #3b2b25 !important; text-shadow: 0 3px 0 #ffffff; }
+.lobby-title-mascot { width: 48px; height: 48px; margin-top: 6px; animation: ckBob 3.2s ease-in-out infinite; }
+.lobby-head h1 { color: #3b2b25 !important; font-family: inherit !important; font-weight: 900 !important; text-shadow: 0 3px 0 #ffffff; }
+.lobby-head p { color: #5c463d !important; font-weight: 700; }
+.lobby-head .eyebrow { background: #ffd666 !important; color: #8a4b13 !important; }
+.room-code-chip { background: #fff8e8 !important; }
+.room-code-chip .rc-label small { color: #8c6d5d !important; }
+.room-code-chip:hover { background: #ffeef4 !important; }
+.seat-score { color: #e85587 !important; }
+.seat-tag.ready { background: #bfe6ff !important; color: #3b2b25 !important; }
+.seat-tag.offline { background: #ede6f5 !important; color: #7d6d8c !important; }
+.mo-seal { background: #ffe18a !important; }
+.mode-option.selected .mo-seal { background: linear-gradient(145deg, #ff9ebb, #ff6c99) !important; color: #fff !important; border-color: #3b2b25 !important; }
+.mode-card .mode-sub, .mode-sub { color: #7d6255 !important; }
+.lobby-foot .link-btn {
+  background: #e3f1ff !important; color: #2364a8 !important;
+  border: 2px solid #3b2b25 !important; box-shadow: 0 2px 0 rgba(59,43,37,.85);
+}
+.lobby-foot .link-btn:hover { background: #cbe8ff !important; }
+.mode-badge { background: #dceeff !important; color: #3b2b25 !important; }
+
+/* ───────────── 5. 牌桌本体：晴空蓝卡通游戏垫 ───────────── */
+.felt {
+  background-color: #6ec4ff !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22210%22%20height%3D%22210%22%20viewBox%3D%220%200%20210%20210%22%3E%0A%3Cg%3E%0A%3Cpath%20d%3D%22M36%2048c-10%200-16-7-13-14%202-6%208-8%2013-6%203-10%2017-12%2023-3%207-1%2012%205%2011%2012-1%207-8%2011-18%2011z%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.62%22%2F%3E%0A%3Cpath%20d%3D%22M116%2052l3.5%208%208.8.8-6.6%205.8%202%208.5-7.7-4.6-7.7%204.6%202-8.5-6.6-5.8%208.8-.8z%22%20fill%3D%22%23ffe585%22%20opacity%3D%220.85%22%2F%3E%0A%3Cg%20fill%3D%22%23ffffff%22%20opacity%3D%220.42%22%3E%0A%3Cellipse%20cx%3D%22172%22%20cy%3D%2248%22%20rx%3D%223%22%20ry%3D%224%22%2F%3E%3Cellipse%20cx%3D%22181%22%20cy%3D%2248%22%20rx%3D%223%22%20ry%3D%224%22%2F%3E%3Cellipse%20cx%3D%22186%22%20cy%3D%2255%22%20rx%3D%223%22%20ry%3D%224%22%2F%3E%3Cellipse%20cx%3D%22167%22%20cy%3D%2255%22%20rx%3D%223%22%20ry%3D%224%22%2F%3E%0A%3Cpath%20d%3D%22M171%2062c0-5%2011-5%2011%200%200%204-3%205-5.5%205s-5.5-1-5.5-5z%22%2F%3E%0A%3C%2Fg%3E%0A%3Cpath%20d%3D%22M154%20138c-4-6-13-4-13%203%200%206%208%2010%2013%2014%205-4%2013-8%2013-14%200-7-9-9-13-3z%22%20fill%3D%22%23ff9ebb%22%20opacity%3D%220.48%22%2F%3E%0A%3Cpath%20d%3D%22M62%20154c-8%200-13-5-11-11%201-5%206-6%2010-5%203-8%2014-9%2018-2%205-1%209%204%208%209-1%206-6%209-14%209z%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.5%22%2F%3E%0A%3Ccircle%20cx%3D%22108%22%20cy%3D%22128%22%20r%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20opacity%3D%220.4%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E"),
+    radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, 0.32), transparent 60%),
+    linear-gradient(165deg, #9ee0ff 0%, #72c8ff 48%, #56b6f9 100%) !important;
+  background-size: 210px 210px, auto, auto !important;
+  border: clamp(6px, 0.8vw, 10px) solid #3b2b25 !important;
+  border-radius: 38px !important;
+  box-shadow:
+    0 0 0 4px #ffd666,
+    0 0 0 6.5px #3b2b25,
+    inset 0 0 0 3px rgba(255, 255, 255, 0.5),
+    inset 0 -16px 0 rgba(45, 128, 214, 0.12),
+    0 14px 0 rgba(59, 43, 37, 0.12),
+    0 24px 44px rgba(70, 110, 170, 0.22) !important;
+}
+.felt::before {
+  content: '' !important; display: block !important;
+  inset: 10px !important; border-radius: 24px !important;
+  border: 2.5px dashed rgba(255, 255, 255, 0.65) !important;
+  background-image: none !important; opacity: 1 !important;
+}
+.felt::after {
+  font-family: inherit !important; font-weight: 900 !important;
+  color: rgba(255, 255, 255, 0.3) !important;
+  text-shadow: 0 3px 0 rgba(52, 128, 210, 0.12) !important;
+  letter-spacing: 0.2em !important;
+}
+
+/* 桌面四角守护小动物贴纸（不挡座位、牌河与圆盘） */
+.felt-decos { position: absolute; inset: 0; z-index: 1 !important; pointer-events: none; }
+.felt-buddy {
+  position: absolute; width: 66px; height: 66px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 2.5px solid #3b2b25; box-shadow: 0 4px 0 rgba(59,43,37,.85), 0 6px 14px rgba(40,80,140,.16);
+}
+.felt-buddy .mascot-img { width: 88%; height: 88%; filter: none; }
+.felt-buddy::after {
+  content: ''; position: absolute; top: -5px; right: -4px; width: 16px; height: 16px; border-radius: 50%;
+  background: #ffd666; border: 2px solid #3b2b25;
+}
+.fb-tl { left: 16px; top: 16px; background: #ffe1ec; transform: rotate(-7deg); }
+.fb-tr { right: 16px; top: 16px; background: #fff0b8; transform: rotate(7deg); }
+.fb-bl { left: 16px; bottom: 16px; background: #eee6ff; transform: rotate(6deg); }
+.fb-br { right: 16px; bottom: 16px; background: #ffdbe8; transform: rotate(-6deg); }
+.fb-br::after { background: #ff8fab; }
+.fb-bl::after { background: #8fd4ff; }
+
+/* 中央余牌圆盘：奶油黄糖心盘 */
+.center-disc {
+  background:
+    radial-gradient(circle at 38% 26%, rgba(255, 255, 255, 0.95), transparent 50%),
+    linear-gradient(155deg, #fffaf0 0%, #ffe58a 70%, #ffd666 100%) !important;
+  border: 3px solid #3b2b25 !important;
+  box-shadow:
+    0 0 0 5px #fffdf5,
+    0 0 0 7.5px #3b2b25,
+    0 8px 0 rgba(59, 43, 37, 0.22),
+    0 14px 26px rgba(52, 112, 186, 0.24) !important;
+}
+.center-disc::before { border: 2px dashed rgba(232, 93, 133, 0.48) !important; inset: 9px !important; }
+.cd-label { color: #d43d70 !important; font-weight: 900; letter-spacing: 0.12em !important; }
+.cd-num { color: #3b2b25 !important; font-family: inherit !important; text-shadow: 0 2px 0 #ffffff !important; font-weight: 900; }
+.cd-sub { color: #7d5f50 !important; font-weight: 700; }
+.cd-phase { color: #e85587 !important; font-weight: 900; }
+.turn-dot { background: #ffffff !important; border: 2px solid #3b2b25 !important; box-shadow: 0 2px 0 rgba(59,43,37,.35) !important; }
+.turn-dot.active { background: #ff5c93 !important; box-shadow: 0 0 0 4px rgba(255, 123, 166, 0.35) !important; }
+.seat-timer { background: rgba(59, 43, 37, 0.12) !important; }
+.seat-timer .timer-fill { background: linear-gradient(90deg, #ff7ba6, #ffd666) !important; }
+
+/* 阶段横幅、座位牌、河流、表情 */
+.phase-banner {
+  background: #fff6df !important; color: #3b2b25 !important;
+  border: 2px solid #3b2b25 !important; font-weight: 900 !important;
+  box-shadow: 0 3px 0 rgba(59,43,37,.85) !important;
+}
+.phase-banner .ico { color: #e85587 !important; }
+.chip-money { color: #c46b1b !important; font-weight: 900 !important; }
+.chip-tag { background: #ffe18a !important; color: #3b2b25 !important; border: 1.5px solid #3b2b25 !important; }
+.chip-tag.que { background: #e3f1ff !important; color: #2364a8 !important; }
+.chip-tag.que.done { background: #fff3c9 !important; color: #8a5a13 !important; }
+.chip-tag.bot { background: #ede6ff !important; color: #5a40a8 !important; }
+.chip-tag.off { background: #efe9e4 !important; color: #8c7d74 !important; }
+.chip-tag.thinking { background: #ffe3ee !important; color: #d43d70 !important; }
+.chip-tag.won { background: #ffd9cf !important; color: #b5392a !important; }
+.chip-tag.hu { background: #ff7ba6 !important; color: #fff !important; }
+.seat-chip.active { background: #fff3c4 !important; outline: 3px solid #ff7ba6 !important; box-shadow: 0 4px 0 rgba(59,43,37,.85) !important; }
+.delta.plus { color: #e85587 !important; background: #ffe3ee !important; }
+.delta.minus { color: #2c6cb8 !important; background: #dceeff !important; }
+.won-strip { background: #ffe3ee !important; border-color: #e85587 !important; color: #c92d60 !important; font-weight: 800; }
+.river-empty-hint { color: rgba(255, 255, 255, 0.72) !important; font-weight: 800; text-shadow: 0 1px 2px rgba(45,128,214,.4); }
+.river .tile.latest { box-shadow: 0 0 0 2.5px #ffd666, 0 0 0 4.5px #3b2b25, 0 4px 8px rgba(0,0,0,.28) !important; }
+.opp-revealed, .opp-all-hand { background: rgba(255, 250, 240, 0.94) !important; box-shadow: 0 2px 0 rgba(59,43,37,.5); }
+
+.my-tools .icon-btn, .emote-btn {
+  background: #fffaf0 !important; color: #3b2b25 !important;
+  border: 2px solid #3b2b25 !important; box-shadow: 0 2px 0 rgba(59,43,37,.85);
+}
+.emote-pop { background: #fffaf0 !important; border: 2.5px solid #3b2b25 !important; box-shadow: 0 8px 24px rgba(59,43,37,.22) !important; }
+.emote-pop button { color: #3b2b25 !important; background: #fff3dc !important; border: 1.5px solid rgba(59,43,37,.25); border-radius: 10px; }
+.emote-bubble b { color: #e85587 !important; }
+.hint-pill { background: #fffaf0 !important; color: #3b2b25 !important; }
+.hint-pill strong, .hint-pill .ico { color: #e85587 !important; }
+
+.control-bar {
+  width: auto !important; max-width: 100%; margin: 0 auto; padding: 8px 18px !important;
+  border-radius: 999px !important; background: #fffaf0 !important;
+  border: 2.5px solid #3b2b25 !important; box-shadow: 0 4px 0 rgba(59,43,37,.85) !important;
+}
+.turn-status { color: #3b2b25 !important; font-weight: 800 !important; font-size: 13.5px; }
+.turn-status b { color: #e85587 !important; font-weight: 900; }
+.turn-status .pulse-dot { background: #ff5c93 !important; }
+
+.act-btn {
+  border: 2.5px solid #3b2b25 !important; border-radius: 16px !important;
+  box-shadow: 0 4px 0 #3b2b25 !important; font-weight: 900 !important;
+  color: #3b2b25 !important; text-shadow: none !important; font-family: inherit !important;
+}
+.act-btn:hover:not([disabled]) { filter: brightness(1.04); transform: translateY(-2px); }
+.act-btn:active:not([disabled]) { transform: translateY(3px); box-shadow: 0 1px 0 #3b2b25 !important; }
+.act-btn.peng { background: linear-gradient(180deg, #a5e0ff, #6ec4ff) !important; color: #2b1f1a !important; }
+.act-btn.gang { background: linear-gradient(180deg, #ffe89e, #ffd666) !important; color: #3b2b25 !important; }
+.act-btn.chi { background: linear-gradient(180deg, #d8c6ff, #b89aff) !important; color: #2b1f3b !important; }
+.act-btn.hu { background: linear-gradient(180deg, #ff8fb3, #ff5c93) !important; color: #fff !important; box-shadow: 0 4px 0 #3b2b25, 0 0 0 4px rgba(255,123,166,.28) !important; }
+.act-btn.pass { background: #f4eee8 !important; color: #5c463d !important; }
+.act-btn.play { background: linear-gradient(180deg, #ffe89e, #ffd04d) !important; color: #3b2b25 !important; }
+.act-btn[disabled] { opacity: 0.48; }
+
+.decision-timer .timer-track { background: #efe4d4 !important; border: 1px solid rgba(59,43,37,.2); }
+.decision-timer .timer-fill { background: linear-gradient(90deg, #ff7ba6, #ffd666) !important; }
+.decision-timer .timer-num, .swap-progress { color: #3b2b25 !important; font-weight: 900; }
+.swap-progress { color: #e85587 !important; }
+.swap-progress small { color: #6d5449 !important; }
+.suit-btn { border: 2.5px solid #3b2b25 !important; box-shadow: 0 4px 0 #3b2b25 !important; }
+.suit-btn:hover { border-color: #e85587 !important; }
+.suit-btn .suit-glyph { font-family: inherit !important; color: #e85587 !important; }
+.suit-btn .suit-count { color: #5c463d !important; font-weight: 700; }
+.suit-btn .rec-badge { background: #ff8fab !important; color: #fff !important; border: 1.5px solid #3b2b25; }
+
+.rule-mini-btn.mint { background: #8fd4ff !important; color: #3b2b25 !important; }
+.rule-stamp.ok { background: #8fd4ff !important; color: #3b2b25 !important; }
+
+/* ───────────── 6. 提示条、弹窗、遮罩、重连卡 ───────────── */
+.toast {
+  background: #fffaf0 !important; color: #3b2b25 !important;
+  border: 2.5px solid #3b2b25 !important; font-weight: 800 !important;
+  box-shadow: 0 4px 0 rgba(59,43,37,.85), 0 10px 24px rgba(59,43,37,.18) !important;
+}
+.toast .ico { color: #e85587 !important; }
+.toast.warn { background: #ffe9e6 !important; border-color: #d94f43 !important; color: #8c241c !important; }
+.toast.warn .ico { color: #d94f43 !important; }
+
+.modal-backdrop { background: rgba(98, 73, 120, 0.38) !important; }
+.modal { border: 3px solid #3b2b25 !important; box-shadow: 0 24px 60px rgba(59,43,37,.32) !important; }
+.result-banner .modal-kicker { color: #8a4b13 !important; font-weight: 800; }
+.result-banner .result-reason { color: #4a352d !important; font-weight: 700; }
+.result-banner::after { color: rgba(232, 93, 133, 0.14) !important; font-family: inherit !important; }
+
+.conn-overlay { background: rgba(98, 73, 120, 0.38) !important; }
+.conn-card {
+  background: #fffaf0 !important; color: #3b2b25 !important;
+  border: 3px solid #3b2b25 !important; box-shadow: 0 8px 0 rgba(59,43,37,.85) !important;
+}
+.conn-card b { color: #3b2b25 !important; font-family: inherit !important; }
+.conn-card span { color: #6d5449 !important; }
+.conn-spin { border: 3px solid #ffe3ee !important; border-top-color: #e85587 !important; }
+.flash-char .flash-sub { background: #fffaf0 !important; color: #3b2b25 !important; border: 2px solid #3b2b25; }
+
+/* ───────────── 7. 手机与 iPhone Safari 适配 ───────────── */
+.game-screen { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+@media (max-width: 720px) {
+  .felt {
+    border-radius: 26px !important;
+    border-width: 5px !important;
+    box-shadow:
+      0 0 0 2.5px #ffd666,
+      0 0 0 4px #3b2b25,
+      inset 0 0 0 2px rgba(255, 255, 255, 0.5),
+      0 6px 0 rgba(59, 43, 37, 0.12),
+      0 12px 22px rgba(70, 110, 170, 0.2) !important;
+  }
+  .felt::before { inset: 5px !important; border-radius: 18px !important; border-width: 2px !important; }
+  .felt-buddy { width: 36px; height: 36px; border-width: 2px; box-shadow: 0 2px 0 rgba(59,43,37,.85); }
+  .felt-buddy::after { width: 10px; height: 10px; top: -4px; right: -3px; border-width: 1.5px; }
+  .fb-tl { left: 7px; top: 8px; }
+  .fb-tr { right: 7px; top: 8px; }
+  .fb-bl { left: 7px; bottom: 10px; }
+  .fb-br { right: 7px; bottom: 10px; }
+  .center-disc {
+    box-shadow: 0 0 0 3px #fffdf5, 0 0 0 4.5px #3b2b25, 0 4px 0 rgba(59,43,37,.2) !important;
+  }
+  .center-disc::before { inset: 5px !important; border-width: 1.5px !important; }
+  .lobby-title-mascot { width: 36px; height: 36px; }
+  .dark-topbar .brand-sub { display: none !important; }
+  /* iOS Safari 对 <16px 的输入框聚焦会自动缩放，统一提到 16px 防跳屏 */
+  input, select, textarea, .input, .entry-card .input { font-size: 16px !important; }
+  .hand-name-input { font-size: 16px !important; width: 128px; height: 30px; padding: 0 10px; }
+  .code-input { font-size: 20px !important; letter-spacing: 0.14em; }
+  .my-area { padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)) !important; }
+  .lobby-wrap { padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)) !important; }
+  .rule-phase-main { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important; }
+  .modal-foot { padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important; }
+  .control-bar { padding: 6px 14px !important; }
+  .turn-status { font-size: 12px; white-space: normal; text-align: center; }
+}
+
+/* ───────────── 8. 移动端防撑宽与顶栏精修 ───────────── */
+.landing-hero { grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr); }
+.hero-copy, .hero-art, .entry-card { min-width: 0 !important; }
+.site-nav .nav-chip { white-space: nowrap !important; display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.site-nav .dot-live { background: #3b9bf0 !important; box-shadow: 0 0 0 3px rgba(59, 155, 240, 0.2) !important; }
+@media (max-width: 860px) {
+  .landing-hero { grid-template-columns: minmax(0, 1fr) !important; width: 100% !important; box-sizing: border-box; }
+}
+@media (max-width: 560px) {
+  .site-header { padding: 12px 12px !important; gap: 8px; }
+  .site-nav { gap: 6px; flex: none; }
+  .site-nav .nav-chip { height: 32px !important; padding: 0 10px !important; font-size: 12px !important; line-height: 1 !important; }
+  .site-nav .nav-chip .ico { width: 14px; height: 14px; flex: none; }
+  .brand-name { font-size: 16px !important; }
+  .brand-sub { font-size: 9px !important; letter-spacing: 0.06em !important; }
+  .brand-seal { width: 38px !important; height: 38px !important; font-size: 20px !important; }
+  .landing-hero { padding: 8px 14px 6px !important; }
+  .entry-card { padding: 18px 16px !important; }
+  .entry-row { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .entry-row .btn { padding: 0 13px !important; min-width: 0 !important; font-size: 15px !important; white-space: nowrap; }
+}
+
+/* ───────────── 9. 桌面端一屏放下手牌与操作胶囊 ───────────── */
+@media (min-width: 721px) {
+  .felt { height: clamp(410px, calc(100vh - 336px), 680px) !important; height: clamp(410px, calc(100dvh - 336px), 680px) !important; }
+}
+@media (min-width: 721px) and (max-height: 760px) {
+  .felt { height: clamp(370px, calc(100vh - 320px), 560px) !important; height: clamp(370px, calc(100dvh - 320px), 560px) !important; }
+}
+
+/* ── 麻酱Party：报牌气泡 + 手机/主流浏览器流畅度优化 ── */
+.voice-callout {
+  position: fixed;
+  z-index: 75;
+  pointer-events: none;
+  padding: 6px 14px 6px 13px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, #ffeaf2 100%);
+  color: #d63c6e;
+  font-weight: 900;
+  font-size: 17px;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  border: 2.5px solid #3b2b25;
+  box-shadow: 0 4px 0 #3b2b25, 0 8px 18px rgba(214, 60, 110, 0.22);
+  white-space: nowrap;
+  will-change: transform, opacity;
+  animation: vcCalloutPop 1.35s cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
+}
+.voice-callout::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 10px;
+  height: 10px;
+  background: #ffeaf2;
+  border-right: 2.5px solid #3b2b25;
+  border-bottom: 2.5px solid #3b2b25;
+  transform: translateX(-50%) rotate(45deg);
+}
+.voice-callout.mine {
+  background: linear-gradient(180deg, #fffbe8 0%, #ffe89a 100%);
+  color: #8c4b08;
+}
+.voice-callout.mine::before { background: #ffe89a; }
+@keyframes vcCalloutPop {
+  0% { opacity: 0; transform: translate(-50%, -60%) scale(0.55); }
+  14% { opacity: 1; transform: translate(-50%, -112%) scale(1.1); }
+  26% { transform: translate(-50%, -108%) scale(1); }
+  80% { opacity: 1; transform: translate(-50%, -112%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -145%) scale(0.94); }
+}
+
+/* 移动端关掉毛玻璃重绘与高耗能背景滤镜，滑动手感与出牌帧率更稳 */
+@media (max-width: 767px), (pointer: coarse) {
+  .modal-backdrop, .site-header, .dark-topbar, .entry-card, .lobby-panel {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .river-tile, .opp-back-tile { transition: none !important; }
+  .site-header { flex-wrap: wrap; row-gap: 6px; }
+  .site-header .nav-music-chip { padding: 6px 10px; font-size: 12px; }
+}
+@media (max-width: 400px) {
+  .site-header .brand-sub { display: none; }
+  .site-header .brand-name { font-size: 18px; }
+  .site-header .nav-chip { padding: 5px 8px; font-size: 12px; gap: 4px; }
+  .site-header .nav-chip .svg-icon { width: 14px; height: 14px; }
+}
+.hero-title .accent-party { color: #e85d85 !important; }

@@ -1,0 +1,28 @@
+{
+  "name": "majiangparty",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "麻酱Party · 免费在线四人联机卡通麻将（无需登录，跨浏览器互通）",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test tests/engine.test.js tests/tiaowen-rules.test.js",
+    "test:ws": "node tests/ws-smoke.js",
+    "test:poll": "node tests/poll-smoke.js",
+    "simulate": "node scripts/simulate.js",
+    "share": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/share-public.ps1",
+    "test:sim": "node tests/tiaowen-sim.js",
+    "test:browser": "node scripts/test-cross-browser.mjs",
+    "test:public": "node scripts/test-public-tiaowen.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.51.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

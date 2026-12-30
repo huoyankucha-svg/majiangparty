@@ -1,0 +1,8 @@
+node_modules/
+server/*.log
+server/*.pid
+server/*.bak
+server/public-url.txt
+server/gh-device.json
+server/gh-token.json
+server/deploy-state.json
